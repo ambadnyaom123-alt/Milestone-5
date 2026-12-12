@@ -1,0 +1,84 @@
+﻿{
+  "generated_for": "Groww Product Operations & Customer Support",
+  "generated_on": "2026-12-05",
+  "source_analysis": "groww_review_analysis.json",
+  "dataset_window": "2026-09-12 to 2026-11-30",
+  "deliverable_1_weekly_product_pulse": {
+    "title": "Weekly Product Pulse: Groww App Reviews",
+    "period": "12 Sep-30 Nov 2026 | 10,112 reviews",
+    "overall_sentiment": "82.2% of reviews are 4-5 stars; complaints cluster around reliability and fees.",
+    "top_3_themes": [
+      {
+        "theme": "General satisfaction and ease of use",
+        "reviews": "8,314",
+        "share": "82.2%",
+        "note": "Simple, beginner-friendly app; almost all 4-5 stars."
+      },
+      {
+        "theme": "App reliability and trade execution",
+        "reviews": "421",
+        "share": "4.2%",
+        "note": "320 negative; crashes, lag, OTP/TPIN and orders not triggering."
+      },
+      {
+        "theme": "Charges, fees and transparency",
+        "reviews": "329",
+        "share": "3.3%",
+        "note": "215 negative; mostly brokerage and perceived hidden charges, plus a small TER cluster."
+      }
+    ],
+    "customer_quotes": [
+      {
+        "verbatim_excerpt": "They don't tell clearly but manipulate you into buying regular (costly) mutual funds.",
+        "review_id": "a5181183-63ff-40d7-8f5e-8585229c1f78",
+        "rating": 1
+      },
+      {
+        "verbatim_excerpt": "this app is not transparent with investors. They should show the total expense ratio for each mutual fund including GST and Statutory charges.",
+        "review_id": "a4954abd-cdc2-49b1-8306-c6bb82a0b658",
+        "rating": 1
+      },
+      {
+        "verbatim_excerpt": "its charges and fee structure are confusing. There are different kinds of charges that are not clearly explained.",
+        "review_id": "570afc7c-6cd2-4d56-afb8-5a4daf7dbc5d",
+        "rating": 1
+      }
+    ],
+    "key_product_observation": "Fee frustration is real but narrow: brokerage drives it, while only 6 of 10,112 reviews concern mutual-fund expense ratio or regular-vs-direct plans. The quotes point to a disclosure and comparison gap, not a systemic MF fee issue; treat the TER signal as directional.",
+    "recommended_actions": [
+      "Show scheme-wise TER, inclusive of GST and statutory levies, on every fund page and holding, with an as-of date.",
+      "Label regular-plan holdings clearly inside Prime and add a regular-vs-direct comparison before any switch.",
+      "Add a 'what you pay' breakdown separating brokerage, DP/AMC and MF TER; track fee tickets with callback SLAs."
+    ],
+    "word_count": 224
+  },
+  "deliverable_2_fee_explainer": {
+    "fee_name": "Expense Ratio (Total Expense Ratio / TER) for mutual fund schemes",
+    "identified_in_reviews": "Higher TER of regular plans versus direct plans, linked in some reviews to Groww Prime.",
+    "bullets": [
+      "Expense ratio, or Total Expense Ratio (TER), is the annual recurring fee charged by an asset management company (AMC) for managing a mutual fund scheme, expressed as a percentage of the scheme's average net assets. It covers costs such as fund management, administration, registrar and distribution.",
+      "TER is reflected in the scheme's net asset value (NAV) and therefore in the returns investors receive; it is not separately debited from the investor's bank account.",
+      "Regular plans carry a higher TER than direct plans because the regular plan TER includes commission paid to distributors and intermediaries. Direct plans are bought from the AMC without such commission, so their TER is lower, while both plans hold the same underlying portfolio.",
+      "Applicable conditions: SEBI sets the maximum TER, which varies by scheme type (for example equity, debt, index or ETF) and by assets under management. The actual TER for a scheme must be read from its Scheme Information Document (SID), Key Information Memorandum (KIM), AMC factsheet or AMFI disclosure, and can change within regulatory limits.",
+      "GST and statutory levies apply under tax law and SEBI's prevailing circulars; whether a platform's displayed TER includes them should be confirmed from the scheme's disclosures, because presentation can differ across sources.",
+      "Scope: this explains TER only and does not cover brokerage, exit load, stamp duty or demat charges. The review dataset contained no scheme-wise TER rates, so exact current TER must be verified from the scheme documents or the AMFI TER page; Groww Prime's regular/direct plan presentation also requires product and legal verification."
+    ],
+    "official_sources": [
+      {
+        "title": "SEBI Master Circular for Mutual Funds (20 Mar 2026)",
+        "url": "https://www.sebi.gov.in/legal/master-circulars/mar-2026/master-circular-for-mutual-funds_100491.html"
+      },
+      {
+        "title": "SEBI Investor: Regular and Direct Mutual Funds",
+        "url": "https://investor.sebi.gov.in/regular_and_direct_mutual_funds.html"
+      }
+    ],
+    "last_checked": "2026-12-05",
+    "missing_information": [
+      "Scheme-wise current TER rates are not present in the review dataset; exact values must come from the scheme SID/KIM, AMC factsheet or AMFI TER disclosure.",
+      "Whether Groww's displayed TER is inclusive of GST and statutory levies is not confirmed; verify against current scheme and product disclosures.",
+      "Groww Prime's regular-versus-direct plan presentation is reported by reviewers but not independently verified; requires product and legal review before any customer-facing statement.",
+      "Evidence strength is low: only 6 of 10,112 reviews (0.06%) form the expense-ratio/regular-vs-direct cluster, so this is not established as a recurring mutual fund fee complaint at scale."
+    ]
+  }
+}

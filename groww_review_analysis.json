@@ -1,0 +1,340 @@
+{
+  "total_reviews": 10112,
+  "reporting_period": {
+    "label": "2026-09-12 to 2026-11-30 (UTC)",
+    "start_utc": "2026-09-12T09:32:52.581Z",
+    "end_utc": "2026-11-30T08:36:01.744Z",
+    "days": 79
+  },
+  "dataset": {
+    "file_used": "groww-reviews-window-2026-12-05.csv",
+    "total_rows": 10112,
+    "unique_review_ids": 10112,
+    "sources": {
+      "play_store": 9878,
+      "app_store": 234
+    },
+    "ratings": {
+      "1": 1103,
+      "2": 150,
+      "3": 257,
+      "4": 825,
+      "5": 7777
+    },
+    "note": "The window file is the deduplicated 90-day analysis set: seed reviews from 2026-09-12 onward plus 142 scraped reviews. A larger seed file (10,999 rows, 2026-09-06 to 2026-11-28) exists; using it does not change the key fee findings (brokerage 130 vs 123; expense ratio 3 vs 3; regular/direct/Prime 8 vs 8; exit load 0 vs 0)."
+  },
+  "themes": [
+    {
+      "theme_id": "T1",
+      "theme": "General satisfaction & ease of use",
+      "review_count": 8314,
+      "share_of_total": 0.8222,
+      "sentiment_split": {
+        "rating_4_5": 8314,
+        "rating_1_3": 0
+      },
+      "definition": "Positive 4-5 star reviews that raise no specific complaint. Dominated by short praise for simplicity, clean UI, beginner-friendliness and smooth experience. Includes praise for zero AMC and commission-free direct mutual funds, which is relevant to the fee-perception finding.",
+      "example_review_ids": [
+        "dda0f529-43bb-49ef-bf3f-98c240abdc90",
+        "b8aca878-f317-4cc3-922b-39adc60a0f65",
+        "4095f34e-7868-4242-b9e1-a1d58eac6ba6"
+      ]
+    },
+    {
+      "theme_id": "T2",
+      "theme": "App reliability, technical glitches & trade execution",
+      "review_count": 421,
+      "share_of_total": 0.0416,
+      "sentiment_split": {
+        "rating_4_5": 101,
+        "rating_1_3": 320
+      },
+      "definition": "Crashes, hangs, lag/slowdown during market hours, chart/TPIN loading, stop-loss/target orders not triggering, order execution failures, slippage, login/OTP and other technical problems.",
+      "example_review_ids": [
+        "a9c3e09b-052a-4db3-acb6-1424b538f0d9",
+        "14823390567",
+        "0e44bb32-c806-4c56-8a98-4dd7c3ad0450"
+      ]
+    },
+    {
+      "theme_id": "T3",
+      "theme": "Charges, fees, taxes & transparency",
+      "review_count": 329,
+      "share_of_total": 0.0325,
+      "sentiment_split": {
+        "rating_4_5": 114,
+        "rating_1_3": 215
+      },
+      "definition": "Brokerage, DP/CDSL, DDPI, MTF interest, GST/taxes, AMC and hidden or poorly disclosed charges. Also includes the small mutual-fund expense-ratio/TER and regular-vs-direct plan cluster.",
+      "example_review_ids": [
+        "0e1e3d9a-c2c0-4869-bb97-c8bc2d304aaa",
+        "570afc7c-6cd2-4d56-afb8-5a4daf7dbc5d",
+        "2c7dcabf-fbb6-4e3e-9213-d64d2ef670a4",
+        "a5181183-63ff-40d7-8f5e-8585229c1f78"
+      ]
+    },
+    {
+      "theme_id": "T4",
+      "theme": "Customer support & dispute resolution",
+      "review_count": 308,
+      "share_of_total": 0.0305,
+      "sentiment_split": {
+        "rating_4_5": 56,
+        "rating_1_3": 252
+      },
+      "definition": "Unresponsive customer care, long waits, automated/AI replies, tickets not resolved, no callbacks, and repeated explanations to different agents.",
+      "example_review_ids": [
+        "14640907941",
+        "e970586a-fc55-45e3-ac69-20ee1ae20465",
+        "14825201876"
+      ]
+    },
+    {
+      "theme_id": "T5",
+      "theme": "Withdrawals, redemptions & KYC/account servicing",
+      "review_count": 160,
+      "share_of_total": 0.0158,
+      "sentiment_split": {
+        "rating_4_5": 42,
+        "rating_1_3": 118
+      },
+      "definition": "Withdrawal/redemption delays, funds not credited, settlement problems, KYC/document/nominee issues, forced demat or stock-account opening, and account-closure problems.",
+      "example_review_ids": [
+        "3b2570a0-9cfa-4257-b478-dcf9f4065a00",
+        "b38e20d8-1c24-4b8d-9e87-c9e0df7286ee",
+        "e7f835ec-d787-47ff-b0a2-cef3baab1798",
+        "14681082976"
+      ]
+    }
+  ],
+  "top_3_themes": [
+    {
+      "rank": 1,
+      "theme": "General satisfaction & ease of use",
+      "review_count": 8314,
+      "share_of_total": 0.8222
+    },
+    {
+      "rank": 2,
+      "theme": "App reliability, technical glitches & trade execution",
+      "review_count": 421,
+      "share_of_total": 0.0416
+    },
+    {
+      "rank": 3,
+      "theme": "Charges, fees, taxes & transparency",
+      "review_count": 329,
+      "share_of_total": 0.0325
+    }
+  ],
+  "customer_quotes": [
+    {
+      "review_id": "a5181183-63ff-40d7-8f5e-8585229c1f78",
+      "rating": 1,
+      "reviewed_at": "2026-10-26T09:34:20.403Z",
+      "quote": "Prime Mutual fund in groww app is a SCAM. They don't tell clearly but manipulate you into buying regular (costly) mutual funds. Never expected this from Groww. While you are in Prime mode, dashboard will not mention which are the regular MF. Only after exiting the Prime mode, they mention it. I'm going to make official complaint against Groww."
+    },
+    {
+      "review_id": "a4954abd-cdc2-49b1-8306-c6bb82a0b658",
+      "rating": 1,
+      "reviewed_at": "2026-10-13T23:59:54.966Z",
+      "quote": "The only reason which looks bad is that this app is not transparent with investors. They should show the total expense ratio for each mutual fund including GST and Statutory charges. So one can compare fairly. GST calculation vary for different mutual funds based on their base expense ratio. In world of AI and Computing, this is not so impossible task. But I feel they are deliberately avoiding so to make the gap less for different mutual funds."
+    },
+    {
+      "review_id": "570afc7c-6cd2-4d56-afb8-5a4daf7dbc5d",
+      "rating": 1,
+      "reviewed_at": "2026-11-19T06:23:09.817Z",
+      "quote": "Groww is not beginner-friendly. The app looks simple, but its charges and fee structure are confusing. There are different kinds of charges that are not clearly explained."
+    }
+  ],
+  "identified_fee_issue": {
+    "single_most_frequently_misunderstood_fee": "Expense ratio (Total Expense Ratio / TER), especially the higher TER of regular mutual fund plans versus direct plans, linked in reviews to Groww Prime",
+    "mutual_fund_specific": true,
+    "recurring_mf_fee_complaint_supported": false,
+    "evidence_strength": "low",
+    "core_review_count": 6,
+    "core_review_ids": [
+      "a5181183-63ff-40d7-8f5e-8585229c1f78",
+      "a4954abd-cdc2-49b1-8306-c6bb82a0b658",
+      "4634235e-4527-4888-8033-045c39754d28",
+      "53a9d49d-7393-4ed9-a14d-35f13ee7c9f1",
+      "68b623a7-25df-461a-8e1c-53def789eb6d",
+      "3e5ff838-fbd3-4a22-966e-0b6a005513e7"
+    ],
+    "observed_complaints": [
+      "Regular plans are described as being pushed or presented through Prime without clear labelling; customers say the regular-vs-direct distinction is only obvious after exiting Prime (a5181183).",
+      "TER is not shown inclusive of GST and statutory charges, making fair comparison between funds difficult (a4954abd).",
+      "Direct funds reportedly changed automatically to regular plans (3e5ff838); the app is described as investing through regular plans (68b623a7).",
+      "TER reportedly changed by more than 0.6% after a Prime/commission change (4634235e).",
+      "Only the expense ratio is now shown; other mutual fund ratios were removed (53a9d49d)."
+    ],
+    "why_customers_appear_confused": [
+      "Positive reviews (e.g. dda0f529, 18e84944, 6235a702) describe Groww as offering zero AMC and commission-free direct mutual funds. Customers can read this as 'no ongoing cost', but AMC and commission are only two fee types; the expense ratio still applies.",
+      "The expense ratio is deducted inside NAV rather than shown as a separate wallet or bank debit, so customers do not see it as a transaction (a4954abd).",
+      "Regular and direct plans can look similar in-app; reviews say Prime mode does not label which holdings are regular (a5181183) and that direct funds were changed to regular (3e5ff838).",
+      "The app's charge displays focus on brokerage and transaction charges; mutual fund TER disclosure is perceived as incomplete (a4954abd, 53a9d49d)."
+    ],
+    "insufficient_evidence_note": "Only 6 of 10,112 reviews (0.06%) form the expense-ratio/regular-vs-direct cluster. This is the largest coherent mutual-fund-specific fee cluster in the dataset, but it is too small to be called a recurring, widespread mutual fund fee complaint. A recurring mutual-fund fee issue is NOT supported at scale.",
+    "dominant_fee_complaint_overall": {
+      "fee": "Brokerage / trading charges, plus hidden or poorly disclosed charges",
+      "explicit_brokerage_mentions": 123,
+      "brokerage_mentions_rated_1_3": 74,
+      "high_or_too_much_charge_mentions": 111,
+      "high_or_too_much_charge_mentions_rated_1_3": 85,
+      "note": "This is the most frequent and best-evidenced fee complaint, but it relates to stock/F&O trading and demat servicing, not mutual fund fees."
+    },
+    "other_fee_topics": {
+      "sip_failure_or_bounce_penalty": {
+        "mentions": 3,
+        "negative": 3,
+        "review_ids": [
+          "f82a9025-5dcc-4b5b-99ee-50fc08fcd487",
+          "c54fb496-0613-4885-8ef6-52d4ed2959cb",
+          "b94b83bb-16e9-4b69-b9a5-c6ad6b52874b"
+        ]
+      },
+      "amc_or_maintenance_charges": {
+        "mentions": 11,
+        "negative": 5,
+        "review_ids": [
+          "dda0f529-43bb-49ef-bf3f-98c240abdc90",
+          "6d56734e-c746-4ff4-9fa1-1b4c667407be",
+          "2c74ebd0-90aa-44a7-a476-39db26d7468c",
+          "02834d2f-3cb8-4eee-aea4-b97456b18c48",
+          "116ba9ff-b238-45e8-923b-4056a9dc92d9",
+          "9914d4d2-4dd8-40c3-9bf9-786acdd9c886",
+          "a8b2ef01-09cb-4c4c-bf53-a0d6e4ca2b7d",
+          "1b8d0795-4856-4110-8ca9-ef89bf18c6e1",
+          "e7f835ec-d787-47ff-b0a2-cef3baab1798",
+          "3cd0287a-1a69-4d16-9b0d-93f05b98b4f5",
+          "18e84944-4ead-4696-b545-5d245da9fb8e"
+        ]
+      },
+      "dp_cdsl_charges": {
+        "mentions": 3,
+        "negative": 3,
+        "review_ids": [
+          "a8185ee1-931e-4d56-94e8-47edfc938a99",
+          "ebc51828-079b-4d2c-8420-1eaaab9ba25f",
+          "1b8d0795-4856-4110-8ca9-ef89bf18c6e1"
+        ]
+      },
+      "ddpi_activation": {
+        "mentions": 3,
+        "negative": 2,
+        "review_ids": [
+          "b3641ebb-8ce4-4f5d-bb0e-69f0729e3910",
+          "a76aaca2-0610-4c62-8c8b-a9507d68c0b6",
+          "c8ea376e-1d05-48c1-a567-731c65e5888d"
+        ]
+      },
+      "mtf_interest_or_charges": {
+        "mentions": 19,
+        "negative": 15,
+        "review_ids": [
+          "7b36d9ae-3265-4249-a915-c5131d6de877",
+          "306c910b-37d1-45e7-8bef-72855987c2d0",
+          "857a0685-f575-417f-89b9-71917ac566c3",
+          "5fc24cb2-173b-4984-afd5-797a8aaee3f1",
+          "0e55d8d7-e667-4893-99dd-ae02ad6611f4"
+        ]
+      },
+      "gst_or_tax": {
+        "mentions": 4,
+        "negative": 3,
+        "review_ids": [
+          "7f5595cd-ef77-4661-93d8-17e01ac81284",
+          "a22008d5-12f9-4e2e-b1f0-4f0ef65b5e22",
+          "c6ff6768-c711-4598-baf6-78706d6bae84",
+          "a4954abd-cdc2-49b1-8306-c6bb82a0b658"
+        ]
+      },
+      "exit_load": {
+        "mentions": 0,
+        "negative": 0,
+        "review_ids": []
+      }
+    }
+  },
+  "supporting_review_ids": {
+    "expense_ratio_regular_vs_direct": [
+      "a5181183-63ff-40d7-8f5e-8585229c1f78",
+      "a4954abd-cdc2-49b1-8306-c6bb82a0b658",
+      "4634235e-4527-4888-8033-045c39754d28",
+      "53a9d49d-7393-4ed9-a14d-35f13ee7c9f1",
+      "68b623a7-25df-461a-8e1c-53def789eb6d",
+      "3e5ff838-fbd3-4a22-966e-0b6a005513e7"
+    ],
+    "sip_failure_or_bounce_penalty": [
+      "f82a9025-5dcc-4b5b-99ee-50fc08fcd487",
+      "c54fb496-0613-4885-8ef6-52d4ed2959cb"
+    ],
+    "amc_dp_ddpi_confusion": [
+      "1b8d0795-4856-4110-8ca9-ef89bf18c6e1",
+      "e7f835ec-d787-47ff-b0a2-cef3baab1798",
+      "a8185ee1-931e-4d56-94e8-47edfc938a99",
+      "b3641ebb-8ce4-4f5d-bb0e-69f0729e3910",
+      "a76aaca2-0610-4c62-8c8b-a9507d68c0b6"
+    ],
+    "dominant_brokerage_and_hidden_charge_complaints": [
+      "0e1e3d9a-c2c0-4869-bb97-c8bc2d304aaa",
+      "3f53ca61-dd84-4dda-8cb2-2d32865e0917",
+      "6bd7f347-180b-4562-862c-83c8f7a1d983",
+      "7b36d9ae-3265-4249-a915-c5131d6de877",
+      "27347382-10be-4331-9ece-32c3e6160d00",
+      "570afc7c-6cd2-4d56-afb8-5a4daf7dbc5d",
+      "2c7dcabf-fbb6-4e3e-9213-d64d2ef670a4",
+      "a8185ee1-931e-4d56-94e8-47edfc938a99",
+      "e5a26b3d-b106-4ef9-96a9-09104f4c74fb",
+      "a950b24d-0760-4ca4-9899-b36e327a6e57",
+      "5abae49a-37d8-4062-a7d6-7d0eac222850",
+      "80902ca3-7757-4566-a348-c18b33fd04d6",
+      "88a6d668-6b86-4714-bc3d-a0a1d37b86b8"
+    ],
+    "positive_zero_amc_or_commission_free_perception": [
+      "dda0f529-43bb-49ef-bf3f-98c240abdc90",
+      "18e84944-4ead-4696-b545-5d245da9fb8e",
+      "6235a702-fce6-4c14-ab8e-e879dc238004"
+    ]
+  },
+  "evidence_summary": {
+    "evidence": [
+      "Of 10,112 reviews, 329 (3.3%) mention fees, charges, taxes or deductions; 215 of those are rated 1-3 stars.",
+      "123 reviews explicitly mention brokerage; 74 are rated 1-3 stars. 111 reviews describe charges as high/too much/heavy; 85 of those are rated 1-3 stars.",
+      "17 reviews mention hidden charges (14 rated 1-3); 9 reviews say charges are not shown, not displayed or not clearly explained (8 rated 1-3).",
+      "Only 6 reviews form the mutual-fund expense-ratio/regular-vs-direct cluster: a5181183, a4954abd, 4634235e, 53a9d49d, 68b623a7, 3e5ff838.",
+      "3 reviews mention SIP failure/bounce/penalty; 2 explicitly describe a per-MF or autopay penalty (c54fb496, f82a9025).",
+      "11 reviews mention AMC/maintenance (5 negative); 3 mention DP/CDSL; 3 mention DDPI; 19 mention MTF; 4 mention GST; 0 mention exit load.",
+      "The three quotations in customer_quotes are verbatim rows from the dataset, with their source_review_id, rating and timestamp."
+    ],
+    "interpretation": [
+      "The dominant fee complaint is stock/F&O brokerage and perceived hidden charges, not mutual fund fees. Customers compare Groww's per-order brokerage with competitors and say the total deduction is not visible before confirming an order.",
+      "Within mutual-fund-specific fees, expense ratio/TER (especially regular vs direct plans and Groww Prime) is the largest coherent cluster, but at 6 reviews it is a weak signal, not a recurring theme.",
+      "Customers appear to conflate 'Zero AMC' and 'commission-free direct mutual funds' with 'no ongoing cost'. Because the expense ratio is embedded in NAV, it is not visible as a separate debit, and regular plans can carry a higher TER than direct plans.",
+      "Groww Prime is reported to make regular plans hard to distinguish from direct plans; customers say the distinction appears only after exiting Prime, which is consistent with expense-ratio confusion but is not independently verified in the dataset.",
+      "The low-rated reviews are not all product defects: many are fee-perception, disclosure, support-response or market-loss complaints rather than technical failures."
+    ],
+    "insufficient_evidence": "A recurring mutual-fund fee complaint is NOT supported at scale. Only 6 of 10,112 reviews (0.06%) form the expense-ratio/regular-vs-direct cluster, and there are 0 exit-load mentions. The dataset does contain a strong, recurring fee complaint, but it is about brokerage/trading charges, not mutual fund fees.",
+    "limitations": [
+      "App-store review text only; no verified transaction data, contract notes or official fee schedules, so customer claims about specific charges are not independently verified.",
+      "Self-selection and rating bias: 85.1% of reviews are 4-5 stars, and short generic praise dominates the corpus.",
+      "Keyword/regex tagging can miss sarcasm, code-mixed Hindi/English transliterations and context. All 329 fee-related reviews were manually reviewed, but the full 10,112 were not manually coded.",
+      "Absence of a fee term is not proof that a customer did not experience the fee.",
+      "The 79-day window file was used. The larger seed file adds 887 older reviews but leaves the key fee findings essentially unchanged (brokerage 130 vs 123; expense ratio 3 vs 3; regular/direct 8 vs 8; exit load 0 vs 0)."
+    ]
+  },
+  "confidence": {
+    "overall": "low-to-medium",
+    "theme_frequency_counts": "high",
+    "dominant_brokerage_fee_finding": "high",
+    "mutual_fund_fee_finding": "low",
+    "single_most_misunderstood_fee": "low-to-medium",
+    "customer_quotes": "high",
+    "reasoning": "Theme counts come from full-corpus keyword tagging plus manual review of every fee-related row. The brokerage finding is supported by 123 explicit mentions and 74 negative reviews. The mutual-fund expense-ratio finding is supported by only 6 reviews, so it should be treated as a directional signal, not a statistically established recurring issue."
+  },
+  "methodology": {
+    "approach": "Parsed all 10,112 CSV rows; keyword/regex tagging for theme clusters; manual review of all 329 fee-related reviews and samples from each theme; exact-quote verification against source rows.",
+    "theme_counting": "Multi-label keyword tagging. T1 (general satisfaction) is exclusive: 4-5 star reviews with no complaint topic. T2-T5 may overlap, so a review can appear in more than one complaint theme and theme counts do not sum to total_reviews.",
+    "ranking_note": "Top 3 are ranked by total theme mentions. Customer support is a close fourth at 308. On negative-only mentions the order is technical 320, support 252, fees 215, so the third-ranked fee theme is sensitive to whether total or negative mentions are used; the top two are stable."
+  }
+}

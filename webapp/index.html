@@ -1,0 +1,411 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Groww Review Insights Workflow</title>
+  <meta name="description" content="Turn Groww customer reviews into a Weekly Product Pulse and a standardized fee explainer with approval-gated actions." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="#00D09C" fill-opacity=".14" stroke="#00D09C" stroke-width="1.4"/><path d="M7 13.5 10 10l2.5 2.5L16.5 8" stroke="#00D09C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <div class="brand-name">Groww <span class="brand-muted">Insights</span></div>
+          <div class="brand-sub">Review â†’ Pulse workflow</div>
+        </div>
+      </div>
+
+      <div class="side-section">
+        <p class="side-label">Workflow</p>
+        <nav class="step-nav" id="step-nav" aria-label="Workflow steps">
+          <button class="step-nav-item active" data-step="1"><span class="step-num">1</span><span class="step-nav-text"><span class="step-nav-title">Upload reviews</span><span class="step-nav-desc">CSV input</span></span></button>
+          <button class="step-nav-item" data-step="2" id="nav-step-2" disabled><span class="step-num">2</span><span class="step-nav-text"><span class="step-nav-title">Feedback summary</span><span class="step-nav-desc">Themes, quotes, fees</span></span></button>
+          <button class="step-nav-item" data-step="3" id="nav-step-3" disabled><span class="step-num">3</span><span class="step-nav-text"><span class="step-nav-title">Pulse & explainer</span><span class="step-nav-desc">Generated outputs</span></span></button>
+          <button class="step-nav-item" data-step="4" id="nav-step-4" disabled><span class="step-num">4</span><span class="step-nav-text"><span class="step-nav-title">Review & execute</span><span class="step-nav-desc">Approval gate</span></span></button>
+          <button class="step-nav-item" data-step="5" id="nav-step-5" disabled><span class="step-num">5</span><span class="step-nav-text"><span class="step-nav-title">Completed</span><span class="step-nav-desc">Saved locally</span></span></button>
+        </nav>
+      </div>
+
+      <div class="side-foot">
+        <div class="side-card">
+          <div class="side-card-title">Safety rule</div>
+          <p class="side-card-text">No write/send action happens without your explicit approval.</p>
+        </div>
+        <div class="side-meta">
+          <span class="meta-dot"></span>
+          <span id="side-status">Waiting for CSV</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Groww Mutual Fund Â· Voice of Customer</p>
+          <h1 class="page-title" id="page-title">Upload customer reviews</h1>
+          <p class="page-sub" id="page-sub">Upload a reviews CSV (last 8â€“12 weeks). The workflow will analyze it and generate a Weekly Product Pulse and a fee explainer.</p>
+        </div>
+        <div class="topbar-right">
+          <div class="date-pill">
+            <span class="date-pill-label">Report date</span>
+            <span class="date-pill-value" id="report-date">2026-12-12</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- STEP 1: UPLOAD -->
+      <section class="page" id="page-1">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <p class="card-eyebrow">Step 1</p>
+                <h2 class="card-title">Upload reviews CSV</h2>
+                <p class="card-sub">Use the Groww reviews CSV (last 8â€“12 weeks). The CSV is the authoritative source for themes, quotes, and fee-confusion counts.</p>
+              </div>
+            </div>
+            <div class="upload-zone" id="upload-zone" tabindex="0" role="button" aria-label="Upload CSV file">
+              <div class="upload-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0 4 4m-4-4L8 8" stroke="#00D09C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17v1a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1" stroke="#5A6A7A" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </div>
+              <p class="upload-title">Drop your CSV here, or click to browse</p>
+              <p class="upload-sub">Expected columns: <code>date, source, rating, author, text</code></p>
+              <input type="file" id="csv-input" accept=".csv,text/csv" hidden />
+            </div>
+            <div class="upload-actions">
+              <button class="btn btn-secondary" id="use-sample-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7l-5-5Z" stroke="currentColor" stroke-width="1.5"/><path d="M14 2v5h5M9 13h6M9 17h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                Use sample CSV (38 reviews)
+              </button>
+              <span class="file-name" id="file-name">No file selected</span>
+            </div>
+            <div id="upload-error" class="inline-error" aria-live="polite"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <p class="card-eyebrow">What this workflow does</p>
+                <h2 class="card-title">From reviews to action</h2>
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li class="feature-item"><span class="feature-icon fi-green"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h10M4 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span><strong>Cluster reviews</strong> into themes and surface top issues by mention count.</span></li>
+              <li class="feature-item"><span class="feature-icon fi-amber"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 8v5l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/></svg></span><span><strong>Detect fee confusion</strong> (e.g., exit load / statutory deductions) grounded in review evidence.</span></li>
+              <li class="feature-item"><span class="feature-icon fi-blue"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M9 12h6M9 16h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><rect x="4" y="3" width="16" height="18" rx="3" stroke="currentColor" stroke-width="1.6"/></svg></span><span><strong>Generate two outputs</strong> from the same analysis: Weekly Product Pulse + customer fee explainer.</span></li>
+              <li class="feature-item"><span class="feature-icon fi-slate"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M9 11.5 11 13.5 15.5 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 3 19 6v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z" stroke="currentColor" stroke-width="1.5"/></svg></span><span><strong>Approval-gated actions</strong> â€” review before saving Doc entry or creating an email draft. Never auto-sends.</span></li>
+            </ul>
+            <div class="note-box">
+              <span class="note-box-icon">i</span>
+              <p>Sample dataset included: <strong>38 Groww app reviews</strong> (Google Play + App Store, Sepâ€“Nov 2026) for demo. You can also upload your own CSV.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" id="preview-card" style="display:none;">
+          <div class="card-head row-between">
+            <div>
+              <p class="card-eyebrow">CSV preview</p>
+              <h2 class="card-title">Loaded reviews</h2>
+              <p class="card-sub" id="preview-meta">â€”</p>
+            </div>
+            <button class="btn btn-primary" id="analyze-btn">Analyze reviews <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="preview-table">
+              <thead><tr><th>Date</th><th>Source</th><th>Rating</th><th>Author</th><th>Review</th></tr></thead>
+              <tbody id="preview-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <!-- STEP 2: FEEDBACK SUMMARY -->
+      <section class="page hidden" id="page-2">
+        <div class="stats-row" id="summary-stats">
+          <div class="stat-card"><div class="stat-label">Reviews analyzed</div><div class="stat-value" id="stat-total">0</div><div class="stat-note" id="stat-window">â€”</div></div>
+          <div class="stat-card"><div class="stat-label">Themes identified</div><div class="stat-value" id="stat-themes">0</div><div class="stat-note">Clustered from CSV</div></div>
+          <div class="stat-card"><div class="stat-label">Top fee confusion</div><div class="stat-value stat-value-amber" id="stat-fee-mentions">0</div><div class="stat-note" id="stat-fee-label">mentions</div></div>
+          <div class="stat-card"><div class="stat-label">Avg. rating</div><div class="stat-value" id="stat-rating">0</div><div class="stat-note" id="stat-rating-note">out of 5</div></div>
+        </div>
+
+        <div class="tab-bar" id="summary-tabs">
+          <button class="tab active" data-tab="themes">Themes</button>
+          <button class="tab" data-tab="quotes">Quotes</button>
+          <button class="tab" data-tab="fee">Fee confusion</button>
+          <button class="tab" data-tab="sources">Sources</button>
+        </div>
+
+        <!-- Themes tab -->
+        <div class="tab-panel" id="tab-themes">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <p class="card-eyebrow">Theme breakdown</p>
+                  <h2 class="card-title">Top themes by mention count</h2>
+                  <p class="card-sub">Clustered from the uploaded CSV. Top 3 highlighted.</p>
+                </div>
+              </div>
+              <div class="theme-list" id="theme-list"></div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <p class="card-eyebrow">Distribution</p>
+                  <h2 class="card-title">Theme share</h2>
+                  <p class="card-sub">Share of total reviews mentioning each theme.</p>
+                </div>
+              </div>
+              <div class="chart-wrap" id="theme-chart"></div>
+              <div class="chart-legend" id="theme-legend"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quotes tab -->
+        <div class="tab-panel hidden" id="tab-quotes">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <p class="card-eyebrow">Verbatim evidence</p>
+                <h2 class="card-title">Representative user quotes</h2>
+                <p class="card-sub">3 quotes representing the top themes, with source platform and date (from CSV).</p>
+              </div>
+            </div>
+            <div class="quotes-grid" id="quotes-grid"></div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <p class="card-eyebrow">Review evidence</p>
+                <h2 class="card-title">Sample reviews by theme</h2>
+                <p class="card-sub">Scannable evidence from the CSV used for analysis.</p>
+              </div>
+            </div>
+            <div class="evidence-filters">
+              <label class="filter-label">Filter theme
+                <select class="select" id="evidence-filter">
+                  <option value="all">All themes</option>
+                </select>
+              </label>
+            </div>
+            <div class="evidence-list" id="evidence-list"></div>
+          </div>
+        </div>
+
+        <!-- Fee confusion tab -->
+        <div class="tab-panel hidden" id="tab-fee">
+          <div class="grid-2">
+            <div class="card card-accent-amber">
+              <div class="card-head">
+                <div>
+                  <p class="card-eyebrow">Detected fee issue</p>
+                  <h2 class="card-title" id="fee-issue-title">â€”</h2>
+                  <p class="card-sub" id="fee-issue-sub">â€”</p>
+                </div>
+                <span class="badge badge-amber" id="fee-mention-badge">0 mentions</span>
+              </div>
+              <div class="fee-evidence" id="fee-evidence"></div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <p class="card-eyebrow">Why this was flagged</p>
+                  <h2 class="card-title">Confirmation against data</h2>
+                  <p class="card-sub">The fee confusion is confirmed from the CSV (not assumed).</p>
+                </div>
+              </div>
+              <div class="confirm-list" id="fee-confirm-list"></div>
+              <div class="note-box" style="margin-top:16px;">
+                <span class="note-box-icon">i</span>
+                <p id="fee-confirm-note">â€”</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sources tab -->
+        <div class="tab-panel hidden" id="tab-sources">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <p class="card-eyebrow">Data & reference sources</p>
+                <h2 class="card-title">Source list</h2>
+                <p class="card-sub">The CSV is the authoritative source for analysis. Official links below are used for the fee explainer.</p>
+              </div>
+            </div>
+            <div class="source-list" id="source-list"></div>
+          </div>
+        </div>
+
+        <div class="page-actions">
+          <button class="btn btn-secondary" id="back-to-1">Back</button>
+          <button class="btn btn-primary" id="to-step-3">Generate pulse & explainer <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </section>
+      <!-- STEP 3: PULSE & EXPLAINER -->
+      <section class="page hidden" id="page-3">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head row-between">
+              <div>
+                <p class="card-eyebrow">Output 1 Â· Internal</p>
+                <h2 class="card-title">Weekly Product Pulse</h2>
+                <p class="card-sub">Structured internal note (<= 250 words), generated from the same review analysis.</p>
+              </div>
+              <div class="pill pill-green">Draft</div>
+            </div>
+            <div class="doc-preview" id="pulse-preview"></div>
+            <div class="doc-meta" id="pulse-meta"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head row-between">
+              <div>
+                <p class="card-eyebrow">Output 2 Â· Customer-facing</p>
+                <h2 class="card-title">Fee explainer</h2>
+                <p class="card-sub">Neutral, facts-only. Grounded in official rules and the fee confusion identified in reviews.</p>
+              </div>
+              <div class="pill pill-amber">Review needed</div>
+            </div>
+            <div class="doc-preview" id="explainer-preview"></div>
+            <div class="doc-meta" id="explainer-meta"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <p class="card-eyebrow">Consistency check</p>
+              <h2 class="card-title">Same analysis, two outputs</h2>
+              <p class="card-sub">The explainer directly answers the fee confusion surfaced in the Weekly Pulse.</p>
+            </div>
+          </div>
+          <div class="consistency-grid" id="consistency-grid"></div>
+        </div>
+
+        <div class="page-actions">
+          <button class="btn btn-secondary" id="back-to-2">Back</button>
+          <button class="btn btn-primary" id="to-step-4">Review & execute <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </section>
+
+      <!-- STEP 4: REVIEW & EXECUTE -->
+      <section class="page hidden" id="page-4">
+        <div class="alert alert-warn">
+          <span class="alert-icon">!</span>
+          <div>
+            <strong>Approval required.</strong> No action will be taken until you explicitly confirm. Google Doc/Gmail actions require connected authorization; if unavailable, outputs will be saved locally.
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <p class="card-eyebrow">Action 1 Â· Notes / Google Doc</p>
+                <h2 class="card-title">Doc entry (append)</h2>
+                <p class="card-sub">Will be appended to Notes/Google Doc after confirmation (or saved locally as fallback).</p>
+              </div>
+            </div>
+            <pre class="code-preview" id="doc-entry-preview"></pre>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <p class="card-eyebrow">Action 2 Â· Gmail draft (not sent)</p>
+                <h2 class="card-title">Email draft</h2>
+                <p class="card-sub">Will be created as a Gmail draft after confirmation. <strong>Never auto-sent.</strong></p>
+              </div>
+            </div>
+            <div class="email-meta">
+              <div class="email-meta-row"><span class="email-meta-k">To</span><span class="email-meta-v" id="email-to">research1728@gmail.com</span></div>
+              <div class="email-meta-row"><span class="email-meta-k">Subject</span><span class="email-meta-v" id="email-subject">â€”</span></div>
+              <div class="email-meta-row"><span class="email-meta-k">Status</span><span class="pill pill-slate">Draft only Â· not sent</span></div>
+            </div>
+            <pre class="code-preview email-body-preview" id="email-body-preview"></pre>
+          </div>
+        </div>
+
+        <div class="card approval-card">
+          <div class="card-head">
+            <div>
+              <p class="card-eyebrow">Explicit confirmation</p>
+              <h2 class="card-title">Review and confirm</h2>
+              <p class="card-sub">Check the box and click <strong>Confirm &amp; save</strong>. This is the only step that performs write actions.</p>
+            </div>
+          </div>
+          <div class="approval-box">
+            <label class="check-row">
+              <input type="checkbox" id="approval-check" />
+              <span class="check-ui" aria-hidden="true"></span>
+              <span class="check-label">I have reviewed the Doc entry and email draft above. I approve saving the local outputs (and creating the Doc/Gmail draft only if connected). I understand no email will be sent.</span>
+            </label>
+            <div class="approval-actions">
+              <button class="btn btn-secondary" id="back-to-3">Back</button>
+              <button class="btn btn-primary btn-confirm" id="confirm-save-btn" disabled>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 7 9.5 17.5 4 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Confirm &amp; save
+              </button>
+            </div>
+            <p class="approval-hint" id="approval-hint">Confirmation is required before any action is taken.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 5: COMPLETED -->
+      <section class="page hidden" id="page-5">
+        <div class="success-hero">
+          <div class="success-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none"><path d="M20 7 9.5 17.5 4 12" stroke="#00A87A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <p class="eyebrow">Workflow completed</p>
+          <h2 class="success-title">Outputs saved locally</h2>
+          <p class="success-sub">Your explicit confirmation was recorded. No email was sent. Google Doc/Gmail external actions were not performed because no Google authorization is connected in this local demo.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <p class="card-eyebrow">Action status</p>
+                <h2 class="card-title">What happened</h2>
+              </div>
+            </div>
+            <div class="status-list" id="completion-status"></div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <p class="card-eyebrow">Deliverables</p>
+                <h2 class="card-title">Generated files / outputs</h2>
+              </div>
+            </div>
+            <div class="file-list" id="completion-files"></div>
+          </div>
+        </div>
+
+
+        <div class="page-actions">
+          <button class="btn btn-secondary" id="restart-btn">Start over</button>
+          <button class="btn btn-primary" id="download-bundle-btn">Download summary (.md)</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
